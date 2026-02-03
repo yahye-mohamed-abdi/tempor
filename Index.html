@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT SERVICE COMPANY</title>
+<style>
+  body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5;}
+  header { background:#0077cc; color:white; padding:20px; text-align:center; position:sticky; top:0; z-index:1000;}
+  h1 { margin:0; }
+  nav { margin-top:10px; }
+  nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold; cursor:pointer;}
+  nav a:hover { text-decoration:underline;}
+  section { padding:20px; max-width:900px; margin:20px auto; background:white; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+  .services { display:flex; flex-wrap:wrap; justify-content:space-between; }
+  .service-card { flex:0 0 30%; box-sizing:border-box; margin-bottom:20px; cursor:pointer; border:1px solid #ddd; border-radius:8px; overflow:hidden; transition:0.3s; background:white; }
+  .service-card img { width:100%; height:150px; object-fit:cover; }
+  .service-card h3 { margin:10px; }
+  .service-card p { margin:0 10px 10px; font-size:0.9em; color:#555; }
+  .service-card:hover { transform:scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+  footer { background:#333; color:white; text-align:center; padding:15px; margin-top:20px;}
+  input, button, select { padding:10px; margin:5px 0; width:100%; box-sizing:border-box;}
+  button { background:#0077cc; color:white; border:none; cursor:pointer;}
+  button:hover { background:#005fa3;}
+  .feedback { color:green; margin-top:10px;}
+  .error { color:red; margin-top:10px;}
+  table { width:100%; margin-top:10px; border-collapse: collapse;}
+  table, th, td { border:1px solid #ddd; padding:8px;}
+  th { background:#0077cc; color:white;}
+  #about, #contact { display:none; } /* hidden initially */
+</style>
+</head>
+<body>
+
+<header>
+  <h1>IT SERVICE COMPANY</h1>
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('services')">Services</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('contact')">Contact Us</a>
+  </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+  <h2>Welcome to IT Service Company</h2>
+  <p>Your trusted partner for IT solutions. We provide top-quality services for education, networking, software, and more!</p>
+  <div style="width:80%; height:400px; overflow:hidden; border-radius:8px; margin-top:10px;">
+    <img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1200&q=80" 
+         alt="IT Service" 
+         style="width:100%; height:100%; object-fit:cover;">
+  </div>
+</section>
+
+<!-- Services Section -->
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="service-card" onclick="showDetails('Web Development', 'Learn to build websites, apps and more. Great for career advancement.')">
+      <img src="https://images.unsplash.com/photo-1581091012184-3f98b21b2d8b?auto=format&fit=crop&w=400&q=80" alt="Web Development">
+      <h3>Web Development</h3>
+      <p>Click to learn more about Web Development courses.</p>
+    </div>
+    <div class="service-card" onclick="showDetails('Networking', 'Setup and maintain networks for companies and schools.')">
+      <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=400&q=80" alt="Networking">
+      <h3>Networking</h3>
+      <p>Click to see Networking courses and benefits.</p>
+    </div>
+    <div class="service-card" onclick="showDetails('IT Consulting', 'Expert advice to improve IT infrastructure.')">
+      <img src="https://images.unsplash.com/photo-1605902711622-cfb43c443b7e?auto=format&fit=crop&w=400&q=80" alt="IT Consulting">
+      <h3>IT Consulting</h3>
+      <p>Click to see IT Consulting courses and advantages.</p>
+    </div>
+  </div>
+  <div id="serviceDetails" style="margin-top:10px; font-style:italic;"></div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About Us</h2>
+  <img src="https://images.unsplash.com/photo-1581093448798-3b53d29d9d2c?auto=format&fit=crop&w=900&q=80" alt="About Us" style="width:100%; border-radius:8px; margin-top:10px;">
+  <p>We are a professional IT Service Company providing solutions for schools, universities, and businesses. Our goal is to simplify technology and help you succeed.</p>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact Us</h2>
+  <img src="https://images.unsplash.com/photo-1581092912336-7d28b9c2ee1e?auto=format&fit=crop&w=900&q=80" alt="Contact Us" style="width:100%; border-radius:8px; margin-bottom:10px;">
+  
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Enter Name (Max 12 chars)">
+    <input type="text" id="phone" placeholder="Enter Phone (+252xxxxxxx)">
+    
+    <!-- Dropdown for Project Subjects -->
+    <select id="subject">
+      <option value="">--Select Subject--</option>
+      <option value="IT Project">IT Project</option>
+      <option value="Web Development">Web Development</option>
+      <option value="Networking">Networking</option>
+      <option value="Software Engineering">Software Engineering</option>
+      <option value="Cyber Security">Cyber Security</option>
+    </select>
+
+    <button type="submit">Submit</button>
+    <div class="feedback" id="feedback"></div>
+  </form>
+
+  <h3>Submitted Data:</h3>
+  <table id="dataTable">
+    <tr><th>Name</th><th>Phone</th><th>Subject</th><th>Action</th></tr>
+  </table>
+</section>
+
+<footer>
+  ITservice@gmail.com | +252615062050
+</footer>
+
+<script src="IT.js"></script>
+</body>
+</html>
